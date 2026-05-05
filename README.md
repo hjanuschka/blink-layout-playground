@@ -4,6 +4,14 @@ A pure-C++20 layout engine that mirrors Chromium Blink's LayoutNG concepts.
 Built one milestone at a time, with tests, as a reading aid for the real
 Blink source.
 
+## Read the build journal
+
+A blog post per milestone covering the engineering decisions: why
+`LayoutUnit` is fixed-point, why `ConstraintSpace` must be immutable, how
+margin collapsing actually works, what the cache key includes and why.
+
+Start at [docs/00-why.md](docs/00-why.md). Then walk M1 through M12.
+
 ## Status
 
 | ID  | Concept                                                   | Status |
