@@ -6,7 +6,7 @@
 #include <sstream>
 #include <string>
 
-namespace blp_test {
+namespace blinkie_test {
 
 inline int& fail_count() {
   static int n = 0;
@@ -17,24 +17,24 @@ inline int& pass_count() {
   return n;
 }
 
-#define BLP_EXPECT(cond)                                                       \
+#define BLINKIE_EXPECT(cond)                                                       \
   do {                                                                         \
     if (cond) {                                                                \
-      ::blp_test::pass_count()++;                                              \
+      ::blinkie_test::pass_count()++;                                              \
     } else {                                                                   \
-      ::blp_test::fail_count()++;                                              \
+      ::blinkie_test::fail_count()++;                                              \
       std::fprintf(stderr, "FAIL %s:%d  %s\n", __FILE__, __LINE__, #cond);     \
     }                                                                          \
   } while (0)
 
-#define BLP_EXPECT_EQ(a, b)                                                    \
+#define BLINKIE_EXPECT_EQ(a, b)                                                    \
   do {                                                                         \
     auto __a = (a);                                                            \
     auto __b = (b);                                                            \
     if (__a == __b) {                                                          \
-      ::blp_test::pass_count()++;                                              \
+      ::blinkie_test::pass_count()++;                                              \
     } else {                                                                   \
-      ::blp_test::fail_count()++;                                              \
+      ::blinkie_test::fail_count()++;                                              \
       std::ostringstream __os;                                                 \
       __os << __a << " vs " << __b;                                            \
       std::fprintf(stderr, "FAIL %s:%d  %s == %s    (%s)\n", __FILE__,         \
@@ -47,4 +47,4 @@ inline int report() {
   return fail_count() == 0 ? 0 : 1;
 }
 
-}  // namespace blp_test
+}  // namespace blinkie_test

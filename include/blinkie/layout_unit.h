@@ -1,4 +1,4 @@
-// blp/layout_unit.h
+// blinkie/layout_unit.h
 //
 // Mirror of Chromium Blink's LayoutUnit:
 //   third_party/blink/renderer/platform/geometry/layout_unit.h
@@ -19,7 +19,7 @@
 #include <limits>
 #include <ostream>
 
-namespace blp {
+namespace blinkie {
 
 class LayoutUnit {
  public:
@@ -160,4 +160,4 @@ inline std::ostream& operator<<(std::ostream& os, LayoutUnit u) {
   return os << u.ToDouble() << "px";
 }
 
-}  // namespace blp
+}  // namespace blinkie

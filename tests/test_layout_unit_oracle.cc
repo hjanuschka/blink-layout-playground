@@ -5,7 +5,7 @@
 // As long as both operands fit comfortably in int32 range, the oracle is
 // exact and we expect zero error within 1/64.
 
-#include <blp/layout_unit.h>
+#include <blinkie/layout_unit.h>
 
 #include <cmath>
 #include <cstdint>
@@ -13,7 +13,7 @@
 
 #include "check.h"
 
-using blp::LayoutUnit;
+using blinkie::LayoutUnit;
 
 namespace {
 
@@ -47,20 +47,20 @@ int main() {
     // Add.
     {
       double oracle = Snap(da + db);
-      BLP_EXPECT_EQ((a + b).ToDouble(), oracle);
+      BLINKIE_EXPECT_EQ((a + b).ToDouble(), oracle);
     }
     // Sub.
     {
       double oracle = Snap(da - db);
-      BLP_EXPECT_EQ((a - b).ToDouble(), oracle);
+      BLINKIE_EXPECT_EQ((a - b).ToDouble(), oracle);
     }
     // Mul by small int (kept small to avoid sat).
     {
       int s = (rb % 7);  // -6..+6
       double oracle = Snap(da * s);
-      BLP_EXPECT_EQ((a * s).ToDouble(), oracle);
+      BLINKIE_EXPECT_EQ((a * s).ToDouble(), oracle);
     }
   }
 
-  return blp_test::report();
+  return blinkie_test::report();
 }
